@@ -1,3 +1,4 @@
+/// <reference path="./browser.d.ts" />
 if (typeof module !== 'undefined') {
     module.exports = { collatz: collatz, collatzReverseOrder: collatzReverseOrder, getGroup: getGroup };
 }
@@ -171,7 +172,7 @@ function nodeRemove() {
     edges.remove(_selectedNode);
     selectedNode.nodeId = null;
     var n = Number(document.getElementById("operation_number").value);
-    buttonDisableChange(nodes.get(n));
+    buttonDisableChange(Boolean(nodes.get(n)));
 }
 /*
  * inputタグの情報からnodeを追加する
@@ -180,7 +181,7 @@ function nodeAddButton() {
     var n = Number(document.getElementById("operation_number").value);
     nodeAdd(n);
     nodeSearch(n);
-    buttonDisableChange(nodes.get(n));
+    buttonDisableChange(Boolean(nodes.get(n)));
 }
 /*
  * inputタグの情報からnodeを追加する
