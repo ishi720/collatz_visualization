@@ -1,4 +1,7 @@
-module.exports = { collatz: collatz, collatzReverseOrder: collatzReverseOrder };
+if (typeof module !== 'undefined') {
+    module.exports = { collatz: collatz, collatzReverseOrder: collatzReverseOrder, getGroup: getGroup };
+}
+var groupMode = '2';
 /*
  * コラッツ問題の計算を行う
  * @param  {Number} n 自然数
@@ -38,7 +41,7 @@ function collatzReverseOrder(n) {
  */
 function collatzRepeat(n) {
     nodeAdd(n);
-    nodeAdd(collatzReverseOrder(n));
+    collatzReverseOrder(n).forEach(nodeAdd);
     while (n !== 1) {
         n = collatz(n);
         nodeAdd(n);
@@ -76,7 +79,7 @@ function nodeAdd(n) {
     nodes.add([{
             id: n,
             label: n.toString(10),
-            group: getGroup(n, divide)
+            group: getGroup(n, groupMode)
         }]);
     if (n !== 1) {
         edges.add([{
@@ -90,13 +93,31 @@ function nodeAdd(n) {
 /*
  * グループ分けをする
  */
-function getGroup(n) {
-    if (groupMode === 'mod') {
-        return getGroupMod(n, divide);
+function getGroup(n, mode) {
+    if (mode === 'prime') {
+        return isPrime(n) ? 'prime' : 'other';
     }
-    else {
+    if (mode === 'odd') {
         return getGroupOdd(n);
     }
+    return getGroupMod(n, Number(mode));
+}
+/*
+ * 素数かどうかを判定する
+ */
+function isPrime(n) {
+    if (!Number.isSafeInteger(n) || n < 2) {
+        return false;
+    }
+    if (n % 2 === 0) {
+        return n === 2;
+    }
+    for (var i = 3; i * i <= n; i += 2) {
+        if (n % i === 0) {
+            return false;
+        }
+    }
+    return true;
 }
 /*
  * nを割った余りを返す
@@ -117,35 +138,14 @@ function getGroupOdd(n) {
     return String(n);
 }
 /*
- * nodeを更新
-* nで割った余りでグループ分けする
+ * 既存のnodeにも追加するnodeにも同じ色分けを使う
  */
-function nodeUpdateGroupMod(d) {
-    var divide = d;
-    var groupMode = 'mod';
-    nodes.getIds().forEach(function (n) {
-        // 割った余りでグループを更新する
-        nodes.update({
-            id: n,
-            label: n.toString(10),
-            group: getGroupMod(n, divide)
-        });
-    });
-}
-/*
- * nodeを更新
- * 2で割り続けた際のたどり着く奇数の値でグループ分けする
- */
-function nodeUpdateGroupOdd() {
-    groupMode = 'odd';
-    nodes.getIds().forEach(function (n) {
-        // 割った余りでグループを更新する
-        nodes.update({
-            id: n,
-            label: n.toString(10),
-            group: getGroupOdd(n)
-        });
-    });
+function nodeUpdateGroup(mode) {
+    groupMode = mode;
+    nodes.update(nodes.getIds().map(function (n) { return ({
+        id: n,
+        group: getGroup(n, groupMode)
+    }); }));
 }
 /*
  * nodeを更新
