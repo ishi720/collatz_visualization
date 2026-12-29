@@ -1,4 +1,6 @@
 /// <reference path="./browser.d.ts" />
+/* global document, module, nodes, edges, network, operation, selectedNode, baseNumbers:writable */
+/* exported collatzRepeatButton, nodeClear, nodeUpdateGroup, nodeRemove, nodeAddButton, nodeSearchButton */
 if (typeof module !== 'undefined') {
     module.exports = { collatz: collatz, collatzReverseOrder: collatzReverseOrder, getGroup: getGroup };
 }
