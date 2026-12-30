@@ -7,7 +7,6 @@ const rename = require('gulp-rename');
 const sourcemaps = require('gulp-sourcemaps');
 const uglify = require('gulp-uglify');
 const typescript = require('gulp-typescript');
-require('gulp-watch');
 const plumber = require('gulp-plumber');
 const browserSync = require('browser-sync').create();
 

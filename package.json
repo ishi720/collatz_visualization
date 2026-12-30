@@ -23,7 +23,7 @@
     "browser-sync": "2.x.x",
     "eslint": "8.x.x",
     "express": "4.x.x",
-    "gulp": "4.x.x",
+    "gulp": "5.x.x",
     "gulp-clean-css": "4.x.x",
     "gulp-plumber": "1.x.x",
     "gulp-rename": "2.x.x",
@@ -31,7 +31,6 @@
     "gulp-sourcemaps": "3.x.x",
     "gulp-typescript": "^6.0.0-alpha.1",
     "gulp-uglify": "3.x.x",
-    "gulp-watch": "5.x.x",
     "rename": "1.x.x",
     "sass": "1.x.x",
     "typescript": "^5.3.3"
