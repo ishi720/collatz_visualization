@@ -72,6 +72,7 @@
           <option value="9">Mod 9</option>
           <option value="10">Mod 10</option>
           <option value="odd">2で割り切る</option>
+          <option value="prime">素数（オレンジ）</option>
         </select>
       </div>
     </div>
@@ -84,8 +85,6 @@
 <script type="text/javascript">
 var nodes = new vis.DataSet();
 var edges = new vis.DataSet();
-var groupMode = 'mod'; // mod,odd
-var divide = 2; //グループ分けのための除算する値
 var baseNumbers = 10;
 
 var operation = new Vue ({
@@ -111,12 +110,7 @@ var colorOption = new Vue({
   el: '#colorOption',
   methods: {
     onChange: function(event) {
-      if (event.target.value === "odd") {
-        nodeUpdateGroupOdd()
-      } else {
-        nodeUpdateGroupMod(event.target.value);
-        divide = event.target.value;
-      }
+      nodeUpdateGroup(event.target.value);
     }
   }
 });
@@ -134,7 +128,12 @@ var data = {
   nodes: nodes,
   edges: edges
 }
-var options = {};
+var options = {
+  groups: {
+    prime: { color: { background: '#ffb347', border: '#a55200' } },
+    other: { color: { background: '#e1eaf2', border: '#728499' } }
+  }
+};
 var network = new vis.Network(container, data, options);
 
 for (var i=1; i <= 30; i++) {
