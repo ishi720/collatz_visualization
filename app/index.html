@@ -14,7 +14,7 @@
     <script type="text/javascript" src="./node_modules/visjs-network/dist/vis.js"></script>
     <link href="./node_modules/visjs-network/dist/vis.css" rel="stylesheet">
     
-    <script type="text/javascript" src="./node_modules/vue/dist/vue.min.js"></script>
+    <script type="text/javascript" src="./node_modules/vue/dist/vue.global.prod.js"></script>
 
     <script type="text/javascript" src="./node_modules/@fortawesome/fontawesome-free/js/all.min.js"></script>
     <link href="./node_modules/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
@@ -87,13 +87,16 @@ var nodes = new vis.DataSet();
 var edges = new vis.DataSet();
 var baseNumbers = 10;
 
-var operation = new Vue ({
-  el: '#operation',
-  data: {
-    inputNumber: '1',
-    addButtonDisabled: true,
-    removeButtonDisabled: false,
-    searchButtonDisabled: false
+var operation = Vue.createApp({
+  // ボタン間の空白を残す（Vue 3 は既定で詰める）
+  compilerOptions: { whitespace: 'preserve' },
+  data: function () {
+    return {
+      inputNumber: '1',
+      addButtonDisabled: true,
+      removeButtonDisabled: false,
+      searchButtonDisabled: false
+    };
   },
   methods: {
     handleInput: function (event) {
@@ -104,24 +107,20 @@ var operation = new Vue ({
       buttonDisableChange(nodes.get(event.target.value));
     }
   }
-});
+}).mount('#operation');
 
-var colorOption = new Vue({
-  el: '#colorOption',
+var colorOption = Vue.createApp({
   methods: {
     onChange: function(event) {
       nodeUpdateGroup(event.target.value);
     }
   }
-});
+}).mount('#colorOption');
 
 
-var selectedNode = new Vue({
-  el: '#selectedNode',
-  data: {
-    nodeId: ""
-  }
-});
+var selectedNode = {
+  nodeId: null
+};
 
 var container = document.getElementById('network');
 var data = {
