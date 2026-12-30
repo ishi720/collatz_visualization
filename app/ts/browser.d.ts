@@ -30,5 +30,5 @@ declare const selectedNode: { nodeId: number | null };
 declare const operation: {
   addButtonDisabled: boolean;
   removeButtonDisabled: boolean;
-  serachButtonDisabled: boolean;
+  searchButtonDisabled: boolean;
 };

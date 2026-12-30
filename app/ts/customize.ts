@@ -250,10 +250,10 @@ function buttonDisableChange(bool: boolean): void {
   if (bool) {
     operation.addButtonDisabled = true;
     operation.removeButtonDisabled = false;
-    operation.serachButtonDisabled = false;
+    operation.searchButtonDisabled = false;
   } else {
     operation.addButtonDisabled = false;
     operation.removeButtonDisabled = true;
-    operation.serachButtonDisabled = true;
+    operation.searchButtonDisabled = true;
   }
 }
