@@ -1,4 +1,13 @@
-module.exports = { collatz, collatzReverseOrder };
+/// <reference path="./browser.d.ts" />
+
+/* global document, module, nodes, edges, network, operation, selectedNode, baseNumbers:writable */
+/* exported collatzRepeatButton, nodeClear, nodeUpdateGroup, nodeRemove, nodeAddButton, nodeSearchButton */
+
+if (typeof module !== 'undefined') {
+  module.exports = { collatz, collatzReverseOrder, getGroup };
+}
+
+let groupMode = '2';
 
 /*
  * コラッツ問題の計算を行う
@@ -40,7 +49,7 @@ function collatzReverseOrder(n: number): number[] {
  */
 function collatzRepeat(n: number): void {
   nodeAdd(n);
-  nodeAdd(collatzReverseOrder(n));
+  collatzReverseOrder(n).forEach(nodeAdd);
   while (n !== 1) {
     n = collatz(n);
     nodeAdd(n);
@@ -83,7 +92,7 @@ function nodeAdd(n: number): void {
   nodes.add([{
     id: n,
     label: n.toString(10),
-    group: getGroup(n, divide)
+    group: getGroup(n, groupMode)
   }]);
 
   if (n !== 1) {
@@ -99,14 +108,33 @@ function nodeAdd(n: number): void {
 /*
  * グループ分けをする
  */
-function getGroup(n: number): void {
-  if (groupMode === 'mod') {
-    return getGroupMod(n, divide);
-  } else {
+function getGroup(n: number, mode: string): string {
+  if (mode === 'prime') {
+    return isPrime(n) ? 'prime' : 'other';
+  }
+  if (mode === 'odd') {
     return getGroupOdd(n);
   }
+  return getGroupMod(n, Number(mode));
 }
 
+/*
+ * 素数かどうかを判定する
+ */
+function isPrime(n: number): boolean {
+  if (!Number.isSafeInteger(n) || n < 2) {
+    return false;
+  }
+  if (n % 2 === 0) {
+    return n === 2;
+  }
+  for (let i = 3; i * i <= n; i += 2) {
+    if (n % i === 0) {
+      return false;
+    }
+  }
+  return true;
+}
 
 /*
  * nを割った余りを返す
@@ -129,36 +157,14 @@ function getGroupOdd(n: number): string {
 }
 
 /*
- * nodeを更新
-* nで割った余りでグループ分けする
+ * 既存のnodeにも追加するnodeにも同じ色分けを使う
  */
-function nodeUpdateGroupMod(d: number): void {
-  var divide = d;
-  var groupMode = 'mod';
-  nodes.getIds().forEach((n: number) => {
-    // 割った余りでグループを更新する
-    nodes.update({
-      id: n,
-      label: n.toString(10),
-      group: getGroupMod(n, divide)
-    });
-  });
-}
-
-/*
- * nodeを更新
- * 2で割り続けた際のたどり着く奇数の値でグループ分けする
- */
- function nodeUpdateGroupOdd(): void {
-  groupMode = 'odd';
-  nodes.getIds().forEach((n: number) => {
-    // 割った余りでグループを更新する
-    nodes.update({
-      id: n,
-      label: n.toString(10),
-      group: getGroupOdd(n)
-    });
-  });
+function nodeUpdateGroup(mode: string): void {
+  groupMode = mode;
+  nodes.update(nodes.getIds().map((n: number) => ({
+    id: n,
+    group: getGroup(n, groupMode)
+  })));
 }
 
 /*
@@ -186,18 +192,18 @@ function nodeRemove(): void {
   nodes.remove(_selectedNode);
   edges.remove(_selectedNode);
   selectedNode.nodeId = null;
-  var n = Number(document.getElementById("operation_number").value);
-  buttonDisableChange(nodes.get(n));
+  var n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
+  buttonDisableChange(Boolean(nodes.get(n)));
 }
 
 /*
  * inputタグの情報からnodeを追加する
  */
 function nodeAddButton(): void {
-  var n = Number(document.getElementById("operation_number").value);
+  var n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
   nodeAdd(n);
   nodeSearch(n);
-  buttonDisableChange(nodes.get(n));
+  buttonDisableChange(Boolean(nodes.get(n)));
 }
 
 
@@ -205,7 +211,7 @@ function nodeAddButton(): void {
  * inputタグの情報からnodeを追加する
  */
 function nodeSearchButton(): void {
-  var n = Number(document.getElementById("operation_number").value);
+  var n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
   nodeSearch(n);
 }
 

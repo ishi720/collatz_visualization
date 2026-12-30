@@ -39,3 +39,20 @@ describe('collatzReverseOrder', () => {
         expect(collatz_visualization.collatzReverseOrder(16)).toEqual([5, 32]);
     });
 });
+
+describe('getGroup', () => {
+    it('highlights primes, including the only even prime', () => {
+        for (const n of [2, 3, 5, 29, 97]) {
+            expect(collatz_visualization.getGroup(n, 'prime')).toBe('prime');
+        }
+    });
+    it('keeps 1, composite numbers and perfect squares out of the prime group', () => {
+        for (const n of [1, 4, 9, 15, 25, 49, 121]) {
+            expect(collatz_visualization.getGroup(n, 'prime')).toBe('other');
+        }
+    });
+    it('keeps the remainder and odd-part groups', () => {
+        expect(collatz_visualization.getGroup(20, '3')).toBe('2');
+        expect(collatz_visualization.getGroup(20, 'odd')).toBe('5');
+    });
+});
