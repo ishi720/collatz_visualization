@@ -39,7 +39,7 @@ gulp.task('browser-sync', () => {
 gulp.task('ts',  () => {
     return gulp.src('app/ts/customize.ts')
         .pipe(plumber())
-        .pipe(typescript())
+        .pipe(typescript({ target: 'es6', module: 'commonjs' }))
         .js
         .pipe(gulp.dest('app/js'));
 });

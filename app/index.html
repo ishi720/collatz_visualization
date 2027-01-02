@@ -83,11 +83,11 @@
 </html>
 
 <script type="text/javascript">
-var nodes = new vis.DataSet();
-var edges = new vis.DataSet();
-var baseNumbers = 10;
+const nodes = new vis.DataSet();
+const edges = new vis.DataSet();
+let baseNumbers = 10;
 
-var operation = Vue.createApp({
+const operation = Vue.createApp({
   // ボタン間の空白を残す（Vue 3 は既定で詰める）
   compilerOptions: { whitespace: 'preserve' },
   data: function () {
@@ -109,7 +109,7 @@ var operation = Vue.createApp({
   }
 }).mount('#operation');
 
-var colorOption = Vue.createApp({
+const colorOption = Vue.createApp({
   methods: {
     onChange: function(event) {
       nodeUpdateGroup(event.target.value);
@@ -118,24 +118,24 @@ var colorOption = Vue.createApp({
 }).mount('#colorOption');
 
 
-var selectedNode = {
+const selectedNode = {
   nodeId: null
 };
 
-var container = document.getElementById('network');
-var data = {
+const container = document.getElementById('network');
+const data = {
   nodes: nodes,
   edges: edges
 }
-var options = {
+const options = {
   groups: {
     prime: { color: { background: '#ffb347', border: '#a55200' } },
     other: { color: { background: '#e1eaf2', border: '#728499' } }
   }
 };
-var network = new vis.Network(container, data, options);
+const network = new vis.Network(container, data, options);
 
-for (var i=1; i <= 30; i++) {
+for (let i=1; i <= 30; i++) {
   nodeAdd(i);
 }
 
@@ -155,7 +155,7 @@ network.on("click", function(params) {
 network.on("doubleClick", function(params) {
   if (params.nodes.length === 1) {
     //クリック時に前後の数を追加する
-    var nodeId = params.nodes[0];
+    const nodeId = params.nodes[0];
     nodeAdd(collatz(nodeId));
     collatzReverseOrder(nodeId).forEach(function(n) {
       nodeAdd(n);

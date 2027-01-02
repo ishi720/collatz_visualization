@@ -188,11 +188,11 @@ function nodeUpdateLabelbaseNumbers(bn: number): void {
  * 選択したnodeを削除する
  */
 function nodeRemove(): void {
-  var _selectedNode = network.getSelectedNodes();
+  const _selectedNode = network.getSelectedNodes();
   nodes.remove(_selectedNode);
   edges.remove(_selectedNode);
   selectedNode.nodeId = null;
-  var n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
+  const n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
   buttonDisableChange(Boolean(nodes.get(n)));
 }
 
@@ -200,7 +200,7 @@ function nodeRemove(): void {
  * inputタグの情報からnodeを追加する
  */
 function nodeAddButton(): void {
-  var n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
+  const n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
   nodeAdd(n);
   nodeSearch(n);
   buttonDisableChange(Boolean(nodes.get(n)));
@@ -211,7 +211,7 @@ function nodeAddButton(): void {
  * inputタグの情報からnodeを追加する
  */
 function nodeSearchButton(): void {
-  var n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
+  const n = Number((document.getElementById("operation_number") as HTMLInputElement).value);
   nodeSearch(n);
 }
 

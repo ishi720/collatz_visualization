@@ -2,9 +2,9 @@
 /* global document, module, nodes, edges, network, operation, selectedNode, baseNumbers:writable */
 /* exported collatzRepeatButton, nodeClear, nodeUpdateGroup, nodeRemove, nodeAddButton, nodeSearchButton */
 if (typeof module !== 'undefined') {
-    module.exports = { collatz: collatz, collatzReverseOrder: collatzReverseOrder, getGroup: getGroup };
+    module.exports = { collatz, collatzReverseOrder, getGroup };
 }
-var groupMode = '2';
+let groupMode = '2';
 /*
  * コラッツ問題の計算を行う
  * @param  {Number} n 自然数
@@ -27,7 +27,7 @@ function collatz(n) {
  * @return {Array}   計算結果
  */
 function collatzReverseOrder(n) {
-    var array = [];
+    const array = [];
     if (n !== 1) {
         if (((n - 1) / 3) % 2 === 1) {
             if ((n - 1) / 3 !== 1) {
@@ -58,7 +58,7 @@ function collatzRepeat(n) {
  */
 function collatzRepeatButton() {
     if (network.getSelectedNodes().length > 0) {
-        var n = network.getSelectedNodes()[0];
+        const n = network.getSelectedNodes()[0];
         collatzRepeat(n);
     }
 }
@@ -115,7 +115,7 @@ function isPrime(n) {
     if (n % 2 === 0) {
         return n === 2;
     }
-    for (var i = 3; i * i <= n; i += 2) {
+    for (let i = 3; i * i <= n; i += 2) {
         if (n % i === 0) {
             return false;
         }
@@ -145,10 +145,10 @@ function getGroupOdd(n) {
  */
 function nodeUpdateGroup(mode) {
     groupMode = mode;
-    nodes.update(nodes.getIds().map(function (n) { return ({
+    nodes.update(nodes.getIds().map((n) => ({
         id: n,
         group: getGroup(n, groupMode)
-    }); }));
+    })));
 }
 /*
  * nodeを更新
@@ -157,11 +157,11 @@ function nodeUpdateGroup(mode) {
  */
 function nodeUpdateLabelbaseNumbers(bn) {
     baseNumbers = bn;
-    nodes.getIds().forEach(function (n) {
+    nodes.getIds().forEach((n) => {
         // 割った余りでグループを更新する
         nodes.update({
             id: n,
-            label: n.toString(baseNumbers)
+            label: n.toString(baseNumbers),
         });
     });
 }
@@ -169,18 +169,18 @@ function nodeUpdateLabelbaseNumbers(bn) {
  * 選択したnodeを削除する
  */
 function nodeRemove() {
-    var _selectedNode = network.getSelectedNodes();
+    const _selectedNode = network.getSelectedNodes();
     nodes.remove(_selectedNode);
     edges.remove(_selectedNode);
     selectedNode.nodeId = null;
-    var n = Number(document.getElementById("operation_number").value);
+    const n = Number(document.getElementById("operation_number").value);
     buttonDisableChange(Boolean(nodes.get(n)));
 }
 /*
  * inputタグの情報からnodeを追加する
  */
 function nodeAddButton() {
-    var n = Number(document.getElementById("operation_number").value);
+    const n = Number(document.getElementById("operation_number").value);
     nodeAdd(n);
     nodeSearch(n);
     buttonDisableChange(Boolean(nodes.get(n)));
@@ -189,7 +189,7 @@ function nodeAddButton() {
  * inputタグの情報からnodeを追加する
  */
 function nodeSearchButton() {
-    var n = Number(document.getElementById("operation_number").value);
+    const n = Number(document.getElementById("operation_number").value);
     nodeSearch(n);
 }
 /*
